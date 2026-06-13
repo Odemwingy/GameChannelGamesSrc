@@ -1,0 +1,9 @@
+
+> game-chess@0.0.1 dev /Users/kale/Downloads/GAMEPASS/game-chess
+> vite --port 5175 --strictPort
+
+
+  VITE v6.4.3  ready in 493 ms
+
+  ➜  Local:   http://localhost:5175/
+  ➜  Network: use --host to expose

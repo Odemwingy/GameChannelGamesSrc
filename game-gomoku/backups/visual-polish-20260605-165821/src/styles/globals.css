@@ -1,0 +1,158 @@
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+}
+
+.chess-app-bg {
+  background:
+    linear-gradient(180deg, rgba(3, 7, 18, 0.62), rgba(3, 7, 18, 0.84)),
+    radial-gradient(circle at 50% 8%, rgba(148, 163, 184, 0.2), transparent 34%),
+    url("/images/chess-bg-landscape.jpg") center center / cover no-repeat;
+  background-color: #050912;
+}
+
+.game-screen {
+  --topbar-h: 62px;
+  --mobile-players-h: 82px;
+  --mobile-actions-h: 64px;
+  overflow: hidden;
+}
+
+.game-table {
+  max-width: min(1180px, 100%);
+}
+
+.game-layout {
+  grid-template-columns: minmax(150px, 0.72fr) minmax(0, 1.9fr) minmax(170px, 0.78fr);
+}
+
+.desktop-panel {
+  min-width: 0;
+}
+
+.board-frame {
+  width: min(100%, 62vh, 620px);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (orientation: landscape) and (min-width: 768px) {
+  .game-stage {
+    align-items: center;
+  }
+
+  .game-surface {
+    max-height: calc(100vh - var(--topbar-h) - 32px);
+  }
+
+  .board-frame {
+    width: min(100%, calc(100vh - var(--topbar-h) - 88px), 620px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 460px) {
+  .game-screen {
+    overflow: auto;
+  }
+
+  .game-stage {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .game-surface {
+    padding: 10px !important;
+  }
+
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(132px, 168px);
+    gap: 10px !important;
+    align-items: center;
+  }
+
+  .game-layout > .desktop-panel:first-child {
+    display: none !important;
+  }
+
+  .game-layout > .desktop-panel:last-child {
+    display: flex !important;
+    height: auto;
+  }
+
+  .game-layout > .desktop-panel:last-child > div:first-child {
+    display: none;
+  }
+
+  .board-frame {
+    width: min(calc(100vh - var(--topbar-h) - 36px), calc(100vw - 230px), 380px);
+  }
+}
+
+@media (orientation: portrait), (max-width: 767px) {
+  .chess-app-bg {
+    background:
+      linear-gradient(180deg, rgba(3, 7, 18, 0.58), rgba(3, 7, 18, 0.86)),
+      radial-gradient(circle at 50% 12%, rgba(148, 163, 184, 0.2), transparent 36%),
+      url("/images/chess-bg-portrait.jpg") center center / cover no-repeat;
+  }
+
+  .game-screen {
+    min-height: 100dvh;
+  }
+
+  .game-topbar {
+    min-height: var(--topbar-h);
+  }
+
+  .game-stage {
+    min-height: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    align-items: center;
+  }
+
+  .game-table,
+  .game-surface {
+    min-height: 0;
+  }
+
+  .board-frame {
+    width: min(
+      100%,
+      calc(100dvh - var(--topbar-h) - var(--mobile-players-h) - var(--mobile-actions-h) - 76px),
+      560px
+    );
+    min-width: min(100%, 260px);
+  }
+
+  .mobile-player-strip {
+    min-height: var(--mobile-players-h);
+  }
+
+  .mobile-action-bar {
+    min-height: var(--mobile-actions-h);
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 380px) {
+  .game-topbar span,
+  .mobile-action-bar span {
+    font-size: 10px;
+  }
+
+  .board-frame {
+    min-width: min(100%, 232px);
+  }
+}
